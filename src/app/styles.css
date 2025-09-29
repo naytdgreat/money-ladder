@@ -1,0 +1,636 @@
+.backdrop {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  z-index: 2000;
+  top: 0px;
+  left: 0px;
+  background-color: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(1px);
+}
+
+.stage > header {
+  top: -30px;
+  position: absolute;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  z-index: 3;
+  transition: opacity 0.5s ease-out;
+}
+.stage > header > div {
+  width: 800px;
+  display: flex;
+  justify-content: space-between;
+}
+.stage > header > div > div {
+  position: relative;
+}
+.stage > header > div > div > img.text {
+  position: absolute;
+  left: 15px;
+  top: 30px;
+}
+
+.stage > footer {
+  display: flex;
+  justify-content: center;
+  transition: opacity 0.5s ease-out;
+}
+main {
+  background-image: url("/images/background.png");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  position: absolute;
+  height: 100vh;
+  width: 100vw;
+  top: 0px;
+  left: 0px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  /* margin: 30px 0px; */
+  /* overflow: hidden; */
+  transition: transform 0.8s ease-out;
+  transform-origin: center;
+}
+main > .list {
+  /* width: 600px; */
+  padding: 0px 300px;
+  display: flex;
+  flex-flow: wrap;
+  gap: 20px;
+  position: relative;
+  transform-origin: 0 0;
+  will-change: transform;
+  transition: transform 0.5s ease-out;
+}
+main > .list.enlarged {
+  padding: 0px 250px;
+}
+
+main > .list > div {
+  position: relative;
+  height: 100px;
+  width: 100px;
+  background-size: cover;
+  display: flex;
+  justify-content: center;
+  text-align: center;
+  align-items: center;
+  cursor: pointer;
+}
+main > .list.enlarged > div {
+  height: 120px;
+  width: 120px;
+}
+
+main > .list > div > span {
+  text-align: center;
+  padding: 5px;
+  font-weight: 700;
+  word-break: break-word;
+  color: white;
+  -webkit-text-stroke: 0.2px black;
+  text-shadow: -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000,
+    1px 1px 0 #000;
+}
+main > .list > div > .overlay {
+  position: absolute;
+  top: 0px;
+  left: 0px;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-size: cover;
+  transition: height 0.35s ease-in-out; /* Add this line */
+}
+main > .list > div:hover > .overlay {
+  height: 90%;
+}
+main > .list > div > .overlay.open {
+  height: 0%;
+}
+main > .list > div > .overlay > span {
+  font-weight: 800;
+  color: white;
+  font-size: 2em;
+  -webkit-text-stroke: 2px black;
+  text-shadow: -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000,
+    1px 1px 0 #000;
+}
+footer {
+  position: fixed;
+  bottom: -250px;
+  left: 0px;
+  width: 100%;
+}
+.introduction {
+  top: 0px;
+  left: 0px;
+  position: absolute;
+  opacity: 1;
+  display: block;
+  transition: opacity 0.8s ease-in-out;
+  /* Remove the transition for display */
+}
+
+.introduction.hide {
+  opacity: 0;
+  /* Use visibility instead of display for the transition */
+  visibility: hidden;
+  /* Set the transition delay to match the opacity transition duration */
+  transition: opacity 0.8s ease-in-out, visibility 0.8s ease-in-out;
+}
+.introduction > .content {
+  display: flex;
+  align-items: center;
+  flex-flow: column;
+  justify-content: center;
+  text-align: center;
+  width: 100vw;
+  height: 100vh;
+  position: absolute;
+  z-index: 2001;
+  color: white;
+  gap: 50px;
+}
+
+.introduction > .content > img {
+  width: 100px;
+  height: 100px;
+}
+.introduction > .content > span {
+  font-size: 30px;
+  max-width: 600px;
+}
+
+.introduction > .content > div > h1 {
+  font-size: 45px;
+}
+.introduction > .content > div > h4 {
+  font-size: 35px;
+  margin-bottom: 20px;
+}
+.controls {
+  position: fixed;
+  bottom: 0px;
+  left: 0px;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  z-index: 2002;
+  padding: 15px;
+  color: white;
+}
+
+.controls > div {
+  position: relative;
+  display: flex;
+  gap: 10px;
+}
+
+.options {
+  position: absolute;
+  bottom: 40px;
+  left: 0px;
+  background-color: #000;
+  padding: 15px;
+  border-radius: 8px;
+  display: none;
+}
+.options.show {
+  display: block;
+}
+.options > header {
+  border-bottom: 1px solid darkgray;
+  margin-bottom: 10px;
+}
+.options > div {
+  width: 150px;
+}
+.options > div > span {
+  display: block;
+  margin-bottom: 10px;
+  cursor: pointer;
+}
+
+/* Add these to your styles.css */
+.lighting-effect {
+  animation: pulse 0.3s ease-out;
+  box-shadow: 0 0 20px 5px rgba(255, 255, 255, 0.8);
+  z-index: 10; /* Ensure the glowing box appears above others */
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 5px 2px rgba(255, 255, 255, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 30px 10px rgba(255, 255, 255, 0.9);
+  }
+  100% {
+    box-shadow: 0 0 5px 2px rgba(255, 255, 255, 0.5);
+  }
+}
+
+/* Disable pointer events when all boxes are open */
+main > .list.all-open > div {
+  pointer-events: none;
+}
+
+/* Modify .list > div.shuffling */
+.list > div.shuffling {
+  transition: transform 0.5s ease-in-out; /* Increase transition duration for smoother movement */
+}
+
+.list > div.shuffling > .overlay {
+  background-color: rgba(0, 0, 0, 0.7);
+}
+.hide {
+  visibility: hidden;
+}
+
+.timer {
+  position: fixed;
+  top: 0px;
+  left: 0px;
+  z-index: 2002;
+  color: white;
+  padding: 15px;
+  font-size: 30px;
+}
+
+.last-stage {
+  position: relative;
+  background-image: url("/images/background.png");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 100vh;
+}
+.last-stage > .stage {
+  flex-grow: 1;
+}
+.last-stage > .progress-ladder {
+  padding: 0px 50px;
+  display: flex;
+  justify-content: space-between;
+  gap: 50px;
+  flex-grow: 1;
+}
+.last-stage > .progress-ladder > .contestants {
+  width: 200px;
+}
+.last-stage > .progress-ladder > .contestants > h3 {
+  text-align: center;
+  color: white;
+}
+
+/* maintwo */
+.main-two {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  /* margin: 30px 0px; */
+  /* overflow: hidden; */
+  transition: transform 0.8s ease-out;
+  transform-origin: center;
+}
+.main-two > .list {
+  /* width: 600px; */
+  padding: 0px 100px;
+  display: flex;
+  flex-flow: wrap;
+  gap: 20px;
+  position: relative;
+  transform-origin: 0 0;
+  will-change: transform;
+  transition: transform 0.5s ease-out;
+}
+.main-two > .list.enlarged {
+  padding: 0px 250px;
+}
+
+.main-two > .list > div {
+  position: relative;
+  height: 100px;
+  width: 100px;
+  background-size: cover;
+  display: flex;
+  justify-content: center;
+  text-align: center;
+  align-items: center;
+  cursor: pointer;
+}
+.main-two > .list.enlarged > div {
+  height: 120px;
+  width: 120px;
+}
+
+.main-two > .list > div > span {
+  text-align: center;
+  padding: 5px;
+  font-weight: 700;
+  word-break: break-word;
+  color: white;
+  -webkit-text-stroke: 0.2px black;
+  text-shadow: -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000,
+    1px 1px 0 #000;
+}
+.main-two > .list > div > .overlay {
+  position: absolute;
+  top: 0px;
+  left: 0px;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-size: cover;
+  transition: height 0.35s ease-in-out; /* Add this line */
+}
+.main-two > .list > div:hover > .overlay {
+  height: 90%;
+}
+.main-two > .list > div > .overlay.open {
+  height: 0%;
+}
+.main-two > .list > div > .overlay > span {
+  font-weight: 800;
+  color: white;
+  font-size: 2em;
+  -webkit-text-stroke: 2px black;
+  text-shadow: -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000,
+    1px 1px 0 #000;
+}
+
+.ladder {
+  width: 300px;
+  border: 1px solid #75a4e9;
+  padding: 15px;
+  background-color: rgb(0, 0, 0, 0.2);
+  border-radius: 16px;
+}
+.ladder > .list > .level {
+  display: flex;
+  align-items: center;
+  margin-bottom: 5px;
+}
+.ladder > .list > .level > span {
+  width: 20px;
+  border-bottom: 1px solid #75a4e9;
+}
+.ladder > .list > .level > div {
+  font-weight: bold;
+  color: #182848;
+  flex-grow: 1;
+  padding: 10px 30px;
+  border-radius: 5px;
+  outline: white;
+  color: white;
+  /* Permalink - use to edit and share this gradient: https://colorzilla.com/gradient-editor/#f1e767+0,feb645+100;Yellow+3D */
+
+  background: linear-gradient(
+    to bottom,
+    #75a4e9 0%,
+    #347dec 100%
+  ); /* W3C, IE10+, FF16+, Chrome26+, Opera12+, Safari7+ */
+
+  clip-path: polygon(10% 0%, 90% 0%, 100% 50%, 90% 100%, 10% 100%, 0% 50%);
+}
+
+.ladder > .list > .level.active > span {
+  border-bottom: 1px solid #f1e767;
+}
+.ladder > .list > .level.active > div {
+  background: linear-gradient(
+    to bottom,
+    #f1e767 0%,
+    #feb645 100%
+  ); /* W3C, IE10+, FF16+, Chrome26+, Opera12+, Safari7+ */
+  color: #182848;
+}
+
+.ladder > .list > .level > div > span.index {
+  display: inline-block;
+  width: 25px;
+  color: #182848;
+  text-align: left;
+}
+
+table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  color: white;
+}
+
+table th {
+  padding: 12px;
+  text-align: center;
+  max-width: 120px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+table td {
+  padding: 12px;
+  text-align: center;
+  max-width: 120px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Hover effect */
+table tr:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  transition: background-color 0.2s ease;
+}
+
+/* Active row styling */
+.activeRow {
+  background-color: rgba(255, 87, 34, 0.2) !important;
+}
+
+.action-container {
+  position: fixed;
+  z-index: 2000;
+  left: 0px;
+  top: 0;
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.action-modal {
+  padding: 5px;
+  width: 500px;
+  /* border: 1px solid rgba(225, 228, 234, 1); */
+  border-radius: 40px;
+  background: linear-gradient(90deg, #ffb200 0%, #f82f5d 100%);
+}
+.action-modal > h1 {
+  color: white;
+  text-align: center;
+  padding: 30px 0px;
+}
+
+.action-modal > div {
+  border-radius: 0px 0px 40px 40px;
+  background-color: #000038;
+  padding: 20px;
+}
+.action-modal > div > .question {
+  color: white;
+  font-size: 30px;
+  display: flex;
+  align-items: center;
+  margin-bottom: 20px;
+}
+.action-modal > div > .question > p {
+  max-width: 350px;
+}
+
+.btn-group {
+  display: flex;
+  gap: 20px;
+}
+.btn-group > button {
+  flex-grow: 1;
+  padding: 10px 0px;
+  border-radius: 16px;
+  font-size: 18px;
+  background-color: transparent;
+  border: 3px solid #ffb200;
+  outline: none;
+  color: white;
+}
+.btn-group > button:hover:first-child {
+  border: 3px solid #f82f5d;
+  background-color: #f82f5d;
+}
+.btn-group > button:hover:last-child {
+  border: 3px solid #008744;
+  background-color: #008744;
+}
+
+/* Add these styles to your existing CSS */
+.spinning {
+  animation: spin 2s ease-in-out;
+  transform-style: preserve-3d;
+}
+
+@keyframes spin {
+  0% {
+    -moz-transform: rotate(0deg);
+    -webkit-transform: rotate(0deg);
+    -o-transform: rotate(0deg);
+    -ms-transform: rotate(0deg);
+  }
+  100% {
+    -moz-transform: rotate(1440deg);
+    -webkit-transform: rotate(1440deg);
+    -o-transform: rotate(1440deg);
+    -ms-transform: rotate(1440deg);
+  }
+}
+
+/* @keyframes spin {
+  0% {
+    transform: rotateY(0deg);
+  }
+  25% {
+    transform: rotateY(90deg);
+  }
+  50% {
+    transform: rotateY(180deg);
+  }
+  75% {
+    transform: rotateY(270deg);
+  }
+  100% {
+    transform: rotateY(360deg);
+  }
+} */
+
+/* .ladder > .list > div {
+  transform-style: preserve-3d;
+  transition: transform 0.5s ease-out;
+} */
+/* .ladder .level.highlight {
+  animation: pulse-highlight 1s ease-in-out;
+} */
+/* 
+@keyframes pulse-highlight {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+    box-shadow: 0 0 15px gold;
+  }
+  100% {
+    transform: scale(1);
+  }
+} */
+
+/* Timer design */
+.base-timer {
+  position: relative;
+  width: 150px;
+  height: 150px;
+}
+
+.base-timer__svg {
+  transform: scaleX(-1);
+}
+
+.base-timer__circle {
+  fill: none;
+  stroke: none;
+}
+
+.base-timer__path-elapsed {
+  stroke-width: 7px;
+  stroke: grey;
+}
+
+.base-timer__path-remaining {
+  stroke-width: 7px;
+  stroke-linecap: round;
+  transform: rotate(90deg);
+  transform-origin: center;
+  transition: 1s linear all;
+  fill-rule: nonzero;
+  stroke: currentColor;
+}
+
+.base-timer__path-remaining.green {
+  color: rgb(65, 184, 131);
+}
+
+.base-timer__path-remaining.orange {
+  color: orange;
+}
+
+.base-timer__path-remaining.red {
+  color: red;
+}
+
+.base-timer__label {
+  position: absolute;
+  width: 150px;
+  height: 150px;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 48px;
+}
+/* //Timer design end */
